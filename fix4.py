@@ -1,0 +1,5 @@
+t=open('src/App.vue').read()
+t=t.replace("d=JSON.parse","let d=JSON.parse")
+t=t.replace("if(d.e) savedEmail.value=d.e }catch","if(d.e) savedEmail.value=d.e; if(d.u){ user.value=d.u; page.value='home' } }catch")
+open('src/App.vue','w').write(t)
+print('done4')

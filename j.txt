@@ -1,0 +1,1 @@
+<script>document.getElementById('ai-btn').onclick=function(){var t=['ابدئي بأهم مهمة عندك اليوم','خذي استراحة 5 دقائق بعد كل مهمة','رتبي مهامك: الأهم أولا','أنتِ قريبة من هدفك، كملي'];alert('ذكاء اصطناعي: '+t[Math.floor(Math.random()*t.length)])}</script>

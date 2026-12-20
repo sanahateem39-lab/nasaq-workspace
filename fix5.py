@@ -1,0 +1,5 @@
+t=open('src/App.vue').read()
+t=t.replace("function doLogout(){", "function doDelete(){ if(!confirm('متأكدة بدك تحذفي الحساب وكل المهام؟')) return; localStorage.removeItem('nasaq'); savedUser.value=''; savedPass.value=''; savedEmail.value=''; tasks.value=[]; notes.value=[]; projects.value=[]; user.value=''; page.value='login'; alert('تم حذف الحساب') }\nfunction doLogout(){")
+t=t.replace("🚪 خروج", "🚪 خروج <button @click=\"doDelete\" style=\"background:#ff4444;color:#fff;border:none;padding:6px 10px;border-radius:8px;margin-left:6px\">🗑️ حذف حسابي</button>")
+open('src/App.vue','w').write(t)
+print('done5')

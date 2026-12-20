@@ -1,0 +1,5 @@
+t=open('src/App.vue').read()
+t=t.replace('<button style="display:none"', '')
+t=t.replace('خروج</button><button', 'خروج</button><button')
+open('src/App.vue','w').write(t)
+print('fixed')

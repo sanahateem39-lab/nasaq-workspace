@@ -1,0 +1,1 @@
+<style>#amal-btn{position:fixed;bottom:20px;left:20px;z-index:9999;background:#ff5da2;color:white;border:none;padding:14px 18px;border-radius:50px;font-size:18px;box-shadow:0 4px 15px rgba(0,0,0,.3)}</style>

@@ -1,0 +1,5 @@
+t=open('src/App.vue').read()
+t=t.replace('</button>>خروج</button>', '</button>')
+t=t.replace('</button>>جورخ</button>', '</button>')
+open('src/App.vue','w').write(t)
+print('cleaned9')
