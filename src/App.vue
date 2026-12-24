@@ -64,7 +64,7 @@
       <div class="box">
         <div class="add-row">
           <input v-model="newTask" @keyup.enter="addTask" :placeholder="lang==='ar' ? 'أضف مهمة جديدة...' : 'Add new task...'" />
-          <button type="button" class="btn-add" @click="addTask">+ {{ lang==='ar' ? 'إضافة' : 'Add' }}</button>
+          <select v-model="newTaskPrio"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select><input type="date" v-model="newTaskDate" /><button type="button" class="btn-add" @click="addTask">+ {{ lang==='ar' ? 'إضافة' : 'Add' }}</button>
         </div>
         <div v-if="!tasks.length" class="empty"><div class="empty-icon">📋</div><b>{{ lang==='ar' ? 'لا يوجد مهام بعد' : 'No tasks yet' }}</b></div>
         <div v-for="(t,i) in tasks" :key="i" class="task" :class="{done:t.done}">
