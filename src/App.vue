@@ -124,24 +124,26 @@ const oldPass = ref(''); const newPass = ref(''); const confirmPass = ref('')
 const newTask = ref(''); const tasks = ref([])
 const newNote = ref(''); const notes = ref([])
 const newProj = ref(''); const projects = ref([])
-function doSignup(){
-  if(!name.value||!email.value||!password.value){ loginError.value='عبي كل الخانات'; return }
-  if(password.value!==confirmPass2.value){ loginError.value='كلمة السر مش متطابقة'; return }
-  savedUser.value=name.value; savedPass.value=password.value; savedEmail.value=email.value
-  localStorage.setItem('nasq_savedUser', name.value)
-  localStorage.setItem('nasq_savedPass', password.value)
-  localStorage.setItem('nasq_savedEmail', email.value)
-  localStorage.setItem('nasq_loggedIn', '1')
-  user.value=name.value; page.value='home'; loginError.value=''
+async function doSignup(){
+if(!name.value||!email.value||!password.value){ loginError.value='عبي كل الخانات'; return }
+if(password.value!==confirmPass2.value){ loginError.value='كلمة السر مش متطابقة'; return }
+try{
+const r=await fetch('http://localhost:3000/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name.value,email:email.value,password:password.value})})
+const d=await r.json()
+if(!r.ok){ loginError.value=d.error; return }
+user.value=d.user.name; page.value='home'; loginError.value=''
+localStorage.setItem('nasq_loggedIn','1'); localStorage.setItem('nasq_savedUser',d.user.name)
+}catch(e){ loginError.value='الباك اند مش شغال' }
 }
-function doLogin(){
-  const su = localStorage.getItem('nasq_savedUser') || savedUser.value
-  const sp = localStorage.getItem('nasq_savedPass') || savedPass.value
-  if(!su){ loginError.value='ما عندك حساب لسا, اعملي إنشاء حساب'; return }
-  if(name.value!==su || password.value!==sp){ loginError.value='الاسم أو كلمة السر غلط'; return }
-  savedUser.value=su; savedPass.value=sp
-  localStorage.setItem('nasq_loggedIn','1')
-  user.value=su; page.value='home'; loginError.value=''
+async function doLogin(){
+if(!email.value||!password.value){ loginError.value='عبي الايميل وكلمة السر'; return }
+try{
+const r=await fetch('http://localhost:3000/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value,password:password.value})})
+const d=await r.json()
+if(!r.ok){ loginError.value=d.error; return }
+user.value=d.user.name; page.value='home'; loginError.value=''
+localStorage.setItem('nasq_loggedIn','1'); localStorage.setItem('nasq_savedUser',d.user.name)
+}catch(e){ loginError.value='الباك اند مش شغال' }
 }
 onMounted(()=>{
   const su = localStorage.getItem('nasq_savedUser')
