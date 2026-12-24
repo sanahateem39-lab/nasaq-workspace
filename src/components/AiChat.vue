@@ -22,9 +22,9 @@ q.value = ''
 loading.value = true
 try {
 const key = import.meta.env.VITE_GEMINI_API_KEY
-const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + key, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: question }] }] }) })
+const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + key, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: msgs.value.map(m=>({role:m.role==='ai'?'model':'user',parts:[{text:m.text}]})) }) })
 const data = await res.json()
-const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No answer, try again.'
+const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || (data.error?.message || 'No answer, try again.')
 msgs.value.push({ role: 'ai', text: reply })
 } catch (e) { msgs.value.push({ role: 'ai', text: 'Error: check your key and internet.' }) }
 loading.value = false
