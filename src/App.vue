@@ -110,7 +110,7 @@
 <AiChat />
 </template>
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import AdminDashboard from './components/AdminDashboard.vue'
 import AiChat from './components/AiChat.vue'
 const page = ref('login')
@@ -125,21 +125,29 @@ const newTask = ref(''); const tasks = ref([])
 const newNote = ref(''); const notes = ref([])
 const newProj = ref(''); const projects = ref([])
 function doSignup(){
-  loginError.value=''
-  if(!name.value.trim()){ loginError.value = lang.value==='ar' ? 'اكتبي اسمك أولاً' : 'Write your name'; return }
-  if(!email.value.trim()){ loginError.value = lang.value==='ar' ? 'اكتبي ايميلك' : 'Write your email'; return }
-  if(!password.value){ loginError.value = lang.value==='ar' ? 'اكتبي كلمة السر' : 'Write password'; return }
-  if(password.value !== confirmPass2.value){ loginError.value = lang.value==='ar' ? 'كلمة السر والتأكيد مش مطابقين' : 'Passwords not matching'; return }
-  if(savedUser.value && name.value.trim() === savedUser.value){ loginError.value = lang.value==='ar' ? 'هاد الحساب موجود أصلاً، سجلي دخول' : 'Account already exists, login'; authMode.value='login'; return }
-  savedUser.value = name.value.trim(); savedEmail.value = email.value.trim(); savedPass.value = password.value; user.value = savedUser.value; password.value=''; confirmPass2.value=''; page.value='home'
+  if(!name.value||!email.value||!password.value){ loginError.value='عبي كل الخانات'; return }
+  if(password.value!==confirmPass2.value){ loginError.value='كلمة السر مش متطابقة'; return }
+  savedUser.value=name.value; savedPass.value=password.value; savedEmail.value=email.value
+  localStorage.setItem('nasq_savedUser', name.value)
+  localStorage.setItem('nasq_savedPass', password.value)
+  localStorage.setItem('nasq_savedEmail', email.value)
+  localStorage.setItem('nasq_loggedIn', '1')
+  user.value=name.value; page.value='home'; loginError.value=''
 }
 function doLogin(){
-  loginError.value=''
-  if(!savedUser.value){ loginError.value = lang.value==='ar' ? 'ما عندك حساب لسا، اعملي إنشاء حساب أولاً' : 'No account yet, create one first'; authMode.value='signup'; return }
-  if(name.value.trim() !== savedUser.value){ loginError.value = lang.value==='ar' ? 'هاد الاسم مش مسجل' : 'Wrong name'; return }
-  if(password.value !== savedPass.value){ loginError.value = lang.value==='ar' ? 'كلمة السر غلط! ما بتقدري تدخلي' : 'Wrong password! Access denied'; return }
-  user.value = savedUser.value; password.value=''; page.value='home'
+  const su = localStorage.getItem('nasq_savedUser') || savedUser.value
+  const sp = localStorage.getItem('nasq_savedPass') || savedPass.value
+  if(!su){ loginError.value='ما عندك حساب لسا, اعملي إنشاء حساب'; return }
+  if(name.value!==su || password.value!==sp){ loginError.value='الاسم أو كلمة السر غلط'; return }
+  savedUser.value=su; savedPass.value=sp
+  localStorage.setItem('nasq_loggedIn','1')
+  user.value=su; page.value='home'; loginError.value=''
 }
+onMounted(()=>{
+  const su = localStorage.getItem('nasq_savedUser')
+  if(su){ savedUser.value=su; savedPass.value=localStorage.getItem('nasq_savedPass')||''; savedEmail.value=localStorage.getItem('nasq_savedEmail')||'' }
+  if(localStorage.getItem('nasq_loggedIn')==='1' && su){ user.value=su; page.value='home' }
+})
 function doLogout(){ user.value=''; name.value=''; email.value=''; password.value=''; authMode.value='login'; page.value='login' }
 function changePass(){
   if(oldPass.value !== savedPass.value){ alert(lang.value==='ar' ? 'كلمة السر القديمة غلط' : 'Old password wrong'); return }
