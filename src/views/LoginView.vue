@@ -43,12 +43,30 @@ const password = ref('')
 const error = ref('')
 
 function login() {
-  if (email.value === 'sana@nasq.com' && password.value === '123456') {
+  const users = JSON.parse(localStorage.getItem('nasq_users') || '[]')
+  const found = users.find(u => u.email === email.value && u.password === password.value)
+  if (found || (email.value === 'sana@nasq.com' && password.value === '123456')) {
     localStorage.setItem('nasq_token', 'logged-in')
     localStorage.setItem('nasq_user', email.value)
     router.push('/')
   } else {
-    error.value = 'الإيميل أو كلمة السر غلط، جربي sana@nasq.com / 123456'
+    error.value = 'Account not found, please register first'
   }
+}
+function register() {
+  const users = JSON.parse(localStorage.getItem('nasq_users') || '[]')
+  users.push({ email: email.value, password: password.value })
+  localStorage.setItem('nasq_users', JSON.stringify(users))
+  localStorage.setItem('nasq_token', 'logged-in')
+  localStorage.setItem('nasq_user', email.value)
+  router.push('/')
+}
+function register() {
+  const users = JSON.parse(localStorage.getItem('nasq_users') || '[]')
+  users.push({ email: email.value, password: password.value })
+  localStorage.setItem('nasq_users', JSON.stringify(users))
+  localStorage.setItem('nasq_token', 'logged-in')
+  localStorage.setItem('nasq_user', email.value)
+  router.push('/')
 }
 </script>
