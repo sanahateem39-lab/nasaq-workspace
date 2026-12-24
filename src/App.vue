@@ -77,8 +77,8 @@
 
     <main v-if="page==='projects'" class="main">
       <h1>{{ lang==='ar' ? 'مشاريعي' : 'Projects' }}</h1>
-      <div class="box"><div class="add-row"><input v-model="newProj" :placeholder="lang==='ar' ? 'اسم مشروع جديد...' : 'New project...'" /><button class="btn-add" @click="addProj">+ {{ lang==='ar' ? 'إضافة' : 'Add' }}</button></div>
-      <div v-for="(p,i) in projects" :key="i" class="task"><b>{{ p.name }}</b><button class="del" @click="projects.splice(i,1)">🗑️</button></div></div>
+      <div class="box"><div class="add-row"><input v-model="newProj" :placeholder="lang==='ar' ? 'اسم مشروع جديد...' : 'New project...'" /><select v-model="newProjPrio"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select><input type="date" v-model="newProjDate" /><button class="btn-add" @click="addProj">+ {{ lang==='ar' ? 'إضافة' : 'Add' }}</button></div>
+      <div v-for="(p,i) in projects" :key="i" class="task"><b>{{ p.name }} <small v-if="p.prio">[{{p.prio}}]</small> <small v-if="p.date">{{p.date}}</small></b><button class="del" @click="projects.splice(i,1)">🗑️</button></div></div>
     </main>
 
     <main v-if="page==='notes'" class="main">
@@ -121,9 +121,9 @@ const user = ref(''); const name = ref(''); const email = ref(''); const passwor
 const savedUser = ref(''); const savedPass = ref(''); const savedEmail = ref('')
 const loginError = ref('')
 const oldPass = ref(''); const newPass = ref(''); const confirmPass = ref('')
-const newTask = ref(''); const tasks = ref([])
-const newNote = ref(''); const notes = ref([])
-const newProj = ref(''); const projects = ref([])
+const newTask = ref(''); const tasks = ref([]); const newTaskPrio = ref('medium'); const newTaskDate = ref('')
+const newNote = ref(''); const notes = ref([]); const newNotePrio = ref('medium'); const newNoteDate = ref('')
+const newProj = ref(''); const projects = ref([]); const newProjPrio = ref('medium'); const newProjDate = ref('')
 async function doSignup(){
 if(!name.value||!email.value||!password.value){ loginError.value='عبي كل الخانات'; return }
 if(password.value!==confirmPass2.value){ loginError.value='كلمة السر مش متطابقة'; return }
@@ -157,7 +157,7 @@ function changePass(){
   if(newPass.value !== confirmPass.value){ alert(lang.value==='ar' ? 'التأكيد مش مطابق' : 'Not matching'); return }
   savedPass.value = newPass.value; oldPass.value=''; newPass.value=''; confirmPass.value=''; alert(lang.value==='ar' ? 'تم تغيير كلمة السر ✅' : 'Password changed ✅')
 }
-function addTask(){ const v=newTask.value.trim(); if(!v){ alert(lang.value==='ar' ? 'اكتبي المهمة أولاً' : 'Write task first'); return } tasks.value.unshift({text:v,done:false}); newTask.value='' }
+function addTask(){ const v=newTask.value.trim(); if(!v){ alert(lang.value==='ar' ? 'اكتبي المهمة أولاً' : 'Write task first'); return } tasks.value.unshift({text:v,done:false,prio:newTaskPrio.value,date:newTaskDate.value}); newTask.value='' }
 function addNote(){ if(!newNote.value.trim()) return; notes.value.unshift(newNote.value.trim()); newNote.value='' }
 function addProj(){ if(!newProj.value.trim()) return; projects.value.unshift({name:newProj.value.trim()}); newProj.value='' }
 </script>
