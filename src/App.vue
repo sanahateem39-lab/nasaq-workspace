@@ -83,7 +83,7 @@
 
     <main v-if="page==='notes'" class="main">
       <h1>{{ lang==='ar' ? 'ملاحظاتي' : 'Notes' }}</h1>
-      <div class="box"><textarea v-model="newNote" :placeholder="lang==='ar' ? 'اكتبي ملاحظة...' : 'Write a note...'"></textarea><button class="btn-add full" @click="addNote">+ {{ lang==='ar' ? 'حفظ الملاحظة' : 'Save Note' }}</button>
+      <div class="box"><textarea v-model="newNote" :placeholder="lang==='ar' ? 'اكتبي ملاحظة...' : 'Write a note...'"></textarea><select v-model="newNotePrio"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select><input type="date" v-model="newNoteDate" /><button class="btn-add full" @click="addNote">+ {{ lang==='ar' ? 'حفظ الملاحظة' : 'Save Note' }}</button>
       <div v-for="(n,i) in notes" :key="i" class="task"><span>{{ n }}</span><button class="del" @click="notes.splice(i,1)">🗑️</button></div></div>
     </main>
 
@@ -158,7 +158,7 @@ function changePass(){
   savedPass.value = newPass.value; oldPass.value=''; newPass.value=''; confirmPass.value=''; alert(lang.value==='ar' ? 'تم تغيير كلمة السر ✅' : 'Password changed ✅')
 }
 function addTask(){ const v=newTask.value.trim(); if(!v){ alert(lang.value==='ar' ? 'اكتبي المهمة أولاً' : 'Write task first'); return } tasks.value.unshift({text:v,done:false,prio:newTaskPrio.value,date:newTaskDate.value}); newTask.value='' }
-function addNote(){ if(!newNote.value.trim()) return; notes.value.unshift(newNote.value.trim()); newNote.value='' }
+function addNote(){ if(!newNote.value.trim()) return; notes.value.unshift({text:newNote.value.trim(),prio:newNotePrio.value,date:newNoteDate.value}); newNote.value='' }
 function addProj(){ if(!newProj.value.trim()) return; projects.value.unshift({name:newProj.value.trim()}); newProj.value='' }
 </script>
 <style>
