@@ -128,7 +128,7 @@ async function doSignup(){
 if(!name.value||!email.value||!password.value){ loginError.value='عبي كل الخانات'; return }
 if(password.value!==confirmPass2.value){ loginError.value='كلمة السر مش متطابقة'; return }
 try{
-const r=await fetch('http://localhost:3000/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name.value,email:email.value,password:password.value})})
+const r=await fetch('/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name.value,email:email.value,password:password.value})})
 const d=await r.json()
 if(!r.ok){ loginError.value=d.error; return }
 user.value=d.user.name; page.value='home'; loginError.value=''
@@ -138,7 +138,7 @@ localStorage.setItem('nasq_loggedIn','1'); localStorage.setItem('nasq_savedUser'
 async function doLogin(){
 if(!email.value||!password.value){ loginError.value='عبي الايميل وكلمة السر'; return }
 try{
-const r=await fetch('http://localhost:3000/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value,password:password.value})})
+const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value,password:password.value})})
 const d=await r.json()
 if(!r.ok){ loginError.value=d.error; return }
 user.value=d.user.name; page.value='home'; loginError.value=''

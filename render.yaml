@@ -1,0 +1,6 @@
+services:
+    - type: web
+    name: nasaq-workspace
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: node backend/server.js
