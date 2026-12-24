@@ -110,7 +110,7 @@
 <AiChat />
 </template>
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import AdminDashboard from './components/AdminDashboard.vue'
 import AiChat from './components/AiChat.vue'
 const page = ref('login')
@@ -145,7 +145,14 @@ user.value=d.user.name; page.value='home'; loginError.value=''
 localStorage.setItem('nasq_loggedIn','1'); localStorage.setItem('nasq_savedUser',d.user.name)
 }catch(e){ loginError.value='الباك اند مش شغال' }
 }
+watch(tasks,(v)=>{try{localStorage.setItem('nasaq_tasks',JSON.stringify(v));}catch(e){}},{deep:true});
+watch(projects,(v)=>{try{localStorage.setItem('nasaq_projects',JSON.stringify(v));}catch(e){}},{deep:true});
+watch(notes,(v)=>{try{localStorage.setItem('nasaq_notes',JSON.stringify(v));}catch(e){}},{deep:true});
 onMounted(()=>{
+try{const t=JSON.parse(localStorage.getItem('nasaq_tasks')||'[]');if(t.length)tasks.value=t;}catch(e){}
+try{const pr=JSON.parse(localStorage.getItem('nasaq_projects')||'[]');if(pr.length)projects.value=pr;}catch(e){}
+try{const nn=JSON.parse(localStorage.getItem('nasaq_notes')||'[]');if(nn.length)notes.value=nn;}catch(e){}
+
   const su = localStorage.getItem('nasq_savedUser')
   if(su){ savedUser.value=su; savedPass.value=localStorage.getItem('nasq_savedPass')||''; savedEmail.value=localStorage.getItem('nasq_savedEmail')||'' }
   if(localStorage.getItem('nasq_loggedIn')==='1' && su){ user.value=su; page.value='home' }
