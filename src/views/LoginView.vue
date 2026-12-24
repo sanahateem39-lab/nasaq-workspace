@@ -7,7 +7,7 @@
         <p class="text-gray-500 mt-2">سجلي دخولك لتنظيم حياتك</p>
       </div>
 
-      <form @submit.prevent="login" class="space-y-4">
+      <form @submit.prevent="handleSubmit" class="space-y-4">
         <div>
           <label class="block text-sm font-bold text-gray-700 mb-2">الإيميل</label>
           <input v-model="email" type="email" required placeholder="sana@nasq.com"
@@ -69,4 +69,19 @@ function register() {
   localStorage.setItem('nasq_user', email.value)
   router.push('/')
 }
+
+function handleSubmit(){
+  const users = JSON.parse(localStorage.getItem('nasq_users') || '[]')
+  const found = users.find((u:any)=>u.email===email.value)
+  if(found){
+    login()
+  } else {
+    users.push({ email: email.value, password: password.value })
+    localStorage.setItem('nasq_users', JSON.stringify(users))
+    localStorage.setItem('nasq_token', 'logged-in')
+    localStorage.setItem('nasq_user', JSON.stringify({ email: email.value }))
+    router.push('/')
+  }
+}
+
 </script>
